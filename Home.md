@@ -1,1 +1,1 @@
-Welcome to the TTT_EmbeddedLanguages_C-Python wiki!
+Welcome to the TTT_EmbeddedLanguages_C-Python wiki! This holds the report of the development and testing of Python inside of Unity and C#! Please take a look and for future questions, don't be afraid to ask!
