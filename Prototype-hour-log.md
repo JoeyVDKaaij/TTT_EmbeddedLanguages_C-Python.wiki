@@ -734,9 +734,6 @@ table.MsoTable15Grid1LightLastCol
 <body lang=en-NL style='tab-interval:36.0pt;word-wrap:break-word'>
 <!--StartFragment-->
 
-<h1><a name="_Toc216036340"><span lang=EN-GB>The Prototype Hour Log</span></a><span
-lang=EN-GB><o:p></o:p></span></h1>
-
 
 Date | Hours spend | Activities done
 -- | -- | --
