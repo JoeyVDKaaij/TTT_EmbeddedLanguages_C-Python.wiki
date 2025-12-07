@@ -28,31 +28,47 @@ This test has mostly been implemented to test if Python is properly implemented 
 
 With that being said. THIS DOES WORK! SAVE YOUR DOCUMENTS AND OTHER APPLICATIONS BEFORE TRYING IT OUT!! 
 
+<img width="938" height="527" alt="image" src="https://github.com/user-attachments/assets/a4a86f21-2b56-48d7-87ea-22ab7d47d966" />
+
 Since this code shuts down your laptop. I decided to not implement a data recorder/logger due to the code possibly breaking due to the shutdown code.
 
 ## Image Generator
 I created an image with a Gaussian Blur effect to show off what Pythons exclusive packages could bring to Unity while also looking at the speed. Using Pythons Numpy Library, I set up a randomizer that creates random colours all over the image which later gets the Gaussian Blur using the OpenCV library (0x263A, 2021; Coding With Nobody, 2024).
 I also stored the execution time along with the image values. That way I can see if creating images like these are viable during runtime and can be properly used for future projects using procedural generation for example. 
  
+<img width="940" height="528" alt="image" src="https://github.com/user-attachments/assets/f3517a7e-9cdd-461b-a5a6-ea4122db76f3" />
+
 For the testing I made the image resolution 4096 by 4096 to simulate a high detailed texture and to easily see how the execution time varies over a higher iteration amount. The kernel is set to 5 and the seed that I gave NumPy is 132. The amount of blur iterations is the only value varied since that was the best way to look at the speed while keeping the rest consistent. I stopped after testing 1000 iterations because the execution time would be too long to write down.
  
+<img width="878" height="515" alt="image" src="https://github.com/user-attachments/assets/a9d49678-df1f-482c-9d29-f552edcf91dd" />
+
 Overall, I am quite pleased with the result of this experiment. I expected python to take a bit longer per iteration. This not only shows it is somewhat viable to generate (lower resolution) images for procedure or puzzle elements but also how fast the connection is between Unity and Python.
 If you run the code and press the “Generate Image” button. You should see the generated image in the root folder of the Unity project.
+
 If you open the image, then you should see the image similarly like this (depending on your settings):
+
+<img width="418" height="418" alt="image" src="https://github.com/user-attachments/assets/adf5e123-4ff3-4797-9eb7-f81de6617b24" />
 
 ## Iteration Test
 This test is to test out how fast or slow Python is compared to Unity without using any exclusive packages/libraries. Determining how useful the implementation of Python is. I set up a for loop that loops through a set amount of iteration. The number of iterations is customized during runtime by typing in the number in the input field.
  
+<img width="820" height="461" alt="image" src="https://github.com/user-attachments/assets/322a5841-5feb-4a7f-b1e9-d3dfc4356c07" />
 
 The test started with the iterations set to 100000 to see a visual difference and ended with 1000000000 because the execution time would be too long for the chart if we did more iterations than that.
- 
+
+<img width="914" height="574" alt="image" src="https://github.com/user-attachments/assets/835bc9e7-cc75-431c-a9ff-afbc6cf9690b" /> 
+
 The execution time per loop increases almost linearly. However, C# is faster in this case. This is because of how C# handles its code compared to Python. C# is converted into bytecode which is something our laptop/pc understands better while Python reads each line of code, then converting said line into bytecode and then runs it. Making C# faster (Tushinsky, 2025).
 
 ## Array Sorting Test
 This test is done to test out how fast or slow Python is compared to Unity while using the NumPy library. An array gets randomly created in Python using the NumPy library by a fixed seed (which is set during runtime by the input fields). This array then gets send to another Python function or C# method which then gets sorted from 0 to 1. Python uses the NumPy.Sort function and C# uses the [array].Sort() function from System.
- 
+
+<img width="902" height="504" alt="image" src="https://github.com/user-attachments/assets/cc57f0ac-0695-492b-b184-d0ec6265027d" /> 
+
 This test is performed with a fixed seed of 432. Since this test is about sorting the array. I did not include the time it takes to set up a random array through Python. This is why the test might take longer than what the result says. The average execution time gathered is purely from activating the custom method or function that calls the Sort function of the given array. We started with testing from a size of 1000 because that was when we saw a noticeable difference. I then ended the test at 10000000 because the difference would be too big to note down in the chart.
  
+<img width="1010" height="651" alt="image" src="https://github.com/user-attachments/assets/e80bf3ea-ecb8-4b22-9d89-ca7943a363df" />
+
 The result of this took me by complete surprise. As we saw in the loop iterations test. C# is clearly faster than Python. Here it is the other way around.
 
 Looking at NumPy, NumPy makes use of Vectorization. Vectorization means the code contains no manual loops or indexing. Those operations still occur, but they run behind the scenes inside optimized, pre-compiled C code. Making it fast (NumPy Developers, 2025). 
